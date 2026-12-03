@@ -68,6 +68,7 @@
   }
   .price{margin:18px 0 4px;font-size:40px;font-weight:700;letter-spacing:-.03em}
   .price small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
+  .price .tax{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--text)}
   .count{font-size:13px;font-weight:600;color:var(--accent)}
   .ideal{margin:14px 0 18px;font-size:13.5px;line-height:1.55;color:var(--muted)}
   h3{font-size:12px;font-weight:600;color:#d8d8dc;margin:16px 0 8px}
@@ -116,6 +117,7 @@
     .badge{font-size:9.5px;padding:4px 9px}
     .price{font-size:30px;margin:12px 0 2px}
     .price small{font-size:13px}
+    .price .tax{font-size:12px}
     .count{font-size:12px}
     .ideal{font-size:12.5px;margin:10px 0 14px;line-height:1.5}
     h3{font-size:11.5px;margin:12px 0 6px}
@@ -250,7 +252,7 @@
         <div class="name">${p.name}</div>
         ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
       </div>
-      <div class="price">₹${p.price} <small>/ month</small></div>
+      <div class="price">₹${p.price} <small>/ month</small><small class="tax">+ taxes</small></div>
       <div class="count">${p.count}</div>
       <p class="ideal">${p.ideal}</p>
       <div class="dwrap">
@@ -291,7 +293,7 @@
   function openLead(i){
     activePlan = i === "custom" ? { custom:true, name:"Custom Quote" } : plans[i];
     lastFocus = document.activeElement;
-    leadPlan.textContent = activePlan.custom ? "Custom Quote" : `${activePlan.name} · ₹${activePlan.price} / month`;
+    leadPlan.textContent = activePlan.custom ? "Custom Quote" : `${activePlan.name} · ₹${activePlan.price} / month + taxes`;
     fields.forEach(f => { f.value = ""; f.classList.remove("invalid"); });
     errEl.textContent = "";
     submitBtn.textContent = "Submit"; submitBtn.disabled = false; submitBtn.classList.remove("done");
@@ -340,10 +342,10 @@
     errEl.textContent = "";
     submitBtn.textContent = "Submitting…"; submitBtn.disabled = true;
 
-    const planLine = activePlan.custom ? "Custom Quote request" : `${activePlan.name} (₹${activePlan.price}/month, ${activePlan.count})`;
+    const planLine = activePlan.custom ? "Custom Quote request" : `${activePlan.name} (₹${activePlan.price}/month + taxes, ${activePlan.count})`;
     const payload = {
       access_key: WEB3FORMS_KEY,
-      subject: activePlan.custom ? "Custom quote request" : `Plan enquiry: ${activePlan.name} (₹${activePlan.price}/month)`,
+      subject: activePlan.custom ? "Custom quote request" : `Plan enquiry: ${activePlan.name} (₹${activePlan.price}/month + taxes)`,
       from_name: "Pricing Page Enquiry",
       name: name,
       phone: mobile,
